@@ -1,13 +1,93 @@
 @baseUrl = http://localhost:4000
 @urlPath = api/gateway/v1/auth
+@username = sunny2
+@email = sunny2@test.com
+@password = qwerty
+@newPassword = qwerty42
+@userId = REPLACE_WITH_USER_ID
+@verificationToken = REPLACE_WITH_EMAIL_VERIFICATION_TOKEN
+@resetToken = REPLACE_WITH_PASSWORD_RESET_TOKEN
+
+### Gateway health
+GET {{baseUrl}}/gateway-health
+
+### Sign up
 POST {{baseUrl}}/{{urlPath}}/signup
 Content-Type: application/json
 Accept: application/json
 
 {
-	"username": "sunny1",
-	"email": "sunny1@test.com",
-	"password": "qwerty",
+	"username": "{{username}}",
+	"email": "{{email}}",
+	"password": "{{password}}",
 	"country": "Germany",
 	"profilePicture": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAGUlEQVR4nGOUje9kIAUwkaR6VMOohiGlAQBRFwElCSI9TwAAAABJRU5ErkJggg=="
+}
+
+### Sign in
+# REST Client saves the session cookies for subsequent requests to this host.
+POST {{baseUrl}}/{{urlPath}}/signin
+Content-Type: application/json
+Accept: application/json
+
+{
+	"username": "{{username}}",
+	"password": "{{password}}"
+}
+
+### Current user
+GET {{baseUrl}}/{{urlPath}}/currentuser
+Accept: application/json
+
+### Resend verification email
+# Set userId from user.id in the sign-in or current-user response.
+POST {{baseUrl}}/{{urlPath}}/resend-email
+Content-Type: application/json
+Accept: application/json
+
+{
+	"email": "{{email}}",
+	"userId": "{{userId}}"
+}
+
+### Verify email
+# Set verificationToken from the latest verification email.
+PUT {{baseUrl}}/{{urlPath}}/verify-email
+Content-Type: application/json
+Accept: application/json
+
+{
+	"token": "{{verificationToken}}"
+}
+
+### Forgot password
+PUT {{baseUrl}}/{{urlPath}}/forgot-password
+Content-Type: application/json
+Accept: application/json
+
+{
+	"email": "{{email}}"
+}
+
+### Reset password
+# Set resetToken from the password reset email.
+PUT {{baseUrl}}/{{urlPath}}/reset-password/{{resetToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+	"password": "{{newPassword}}",
+	"confirmPassword": "{{newPassword}}"
+}
+
+### Change password
+# Sign in first. If you ran Reset password, sign in with the updated password
+# and set password and newPassword to the current and desired passwords.
+PUT {{baseUrl}}/{{urlPath}}/change-password
+Content-Type: application/json
+Accept: application/json
+
+{
+	"currentPassword": "{{password}}",
+	"newPassword": "{{newPassword}}"
 }
