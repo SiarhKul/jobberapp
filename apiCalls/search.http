@@ -1,0 +1,20 @@
+@gatewayUrl = http://localhost:4000
+@authUrl = http://localhost:4002
+@gigId = 6547ee735c323d4335dfcc39
+
+
+### Get a gig by ID through the gateway
+GET {{gatewayUrl}}/auth/search/gig/{{gigId}}
+Accept: application/json
+
+### Search gigs through the gateway
+@from = 0
+@size = 10
+@type = forward
+@searchQuery = geez
+GET {{gatewayUrl}}/auth/search/gig/{{from}}/{{size}}/{{type}}?query={{searchQuery}}
+Accept: application/json
+
+### Get a gig by ID through the auth service
+GET {{authUrl}}/api/v1/auth/search/gig/{{gigId}}
+Accept: application/json

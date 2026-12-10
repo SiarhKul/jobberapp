@@ -91,3 +91,4 @@ Accept: application/json
 	"currentPassword": "{{password}}",
 	"newPassword": "{{newPassword}}"
 }
+ 

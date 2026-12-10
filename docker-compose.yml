@@ -108,6 +108,7 @@ services:
       - ./kibana.yml:/usr/share/kibana/config/kibana.yml
     depends_on:
       - elasticsearch
+
   #  gateway:
   #    container_name: gateway_container
   #    build:
