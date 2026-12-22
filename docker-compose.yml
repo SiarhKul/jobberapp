@@ -195,6 +195,47 @@ services:
   #     - default
   #     - elastic
 
+  # users:
+  #   container_name: users_container
+  #   build:
+  #     context: ./server/jobber-user-service
+  #     dockerfile: Dockerfile.dev
+  #     secrets:
+  #       - auth_npm_token
+  #   restart: unless-stopped
+  #   ports:
+  #     - "4003:4003"
+  #   env_file: ./server/jobber-user-service/.env
+  #   environment:
+  #     DATABASE_URL: mongodb://mongodb:27017/jobber-users
+  #     RABBITMQ_ENDPOINT: amqp://jobber:jobberpass@rabbitmq:5672
+  #     REDIS_HOST: redis://redis:6379
+  #     ELASTIC_SEARCH_URL: http://elasticsearch:9200
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_started
+  #     rabbitmq:
+  #       condition: service_healthy
+  #     elasticsearch:
+  #       condition: service_started
+  #   networks:
+  #     - default
+  #     - elastic
+  #   healthcheck:
+  #     test:
+  #       - CMD
+  #       - node
+  #       - -e
+  #       - |
+  #         const jwt = require('jsonwebtoken');
+  #         const gatewaytoken = jwt.sign({id: 'seller'}, process.env.GATEWAY_JWT_TOKEN, {expiresIn: '10s'});
+  #         fetch('http://127.0.0.1:4003/api/v1/seller/username/__healthcheck__', {headers: {gatewaytoken}})
+  #           .then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1));
+  #     interval: 15s
+  #     timeout: 5s
+  #     start_period: 20s
+  #     retries: 3
+
 secrets:
   auth_npm_token:
     environment: NPM_TOKEN
